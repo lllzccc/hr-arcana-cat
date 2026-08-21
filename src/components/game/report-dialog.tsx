@@ -6,6 +6,7 @@ import type { GameReport } from "@/lib/game-types";
 export type ReportDialogProps = {
   reportId: string;
   onClose: () => void;
+  initialReport?: GameReport | null;
 };
 
 type Block =
@@ -189,18 +190,27 @@ function ReportDialogBody({
   reportId,
   titleId,
   onClose,
-  onRetry
+  onRetry,
+  initialReport
 }: {
   reportId: string;
   titleId: string;
   onClose: () => void;
   onRetry: () => void;
+  initialReport?: GameReport | null;
 }) {
-  const [report, setReport] = useState<GameReport | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [report, setReport] = useState<GameReport | null>(initialReport ?? null);
+  const [loading, setLoading] = useState(!initialReport);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
+    if (initialReport) {
+      setReport(initialReport);
+      setLoading(false);
+      setError(null);
+      return;
+    }
+
     let cancelled = false;
 
     void fetch(`/api/game/reports/${reportId}`)
@@ -229,7 +239,7 @@ function ReportDialogBody({
     return () => {
       cancelled = true;
     };
-  }, [reportId]);
+  }, [reportId, initialReport]);
 
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
@@ -275,7 +285,7 @@ function ReportDialogBody({
   );
 }
 
-export function ReportDialog({ reportId, onClose }: ReportDialogProps) {
+export function ReportDialog({ reportId, onClose, initialReport }: ReportDialogProps) {
   const titleId = useId();
   const [reloadToken, setReloadToken] = useState(0);
 
@@ -284,6 +294,7 @@ export function ReportDialog({ reportId, onClose }: ReportDialogProps) {
       key={`${reportId}:${reloadToken}`}
       reportId={reportId}
       titleId={titleId}
+      initialReport={initialReport}
       onClose={onClose}
       onRetry={() => setReloadToken((value) => value + 1)}
     />

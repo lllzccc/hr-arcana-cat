@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
-import "./globals.css";
-import "./ui-corrections.css";
+import "./wireframe.css";
 
 export const metadata: Metadata = {
-  title: "HR HACKATHON",
-  description: "本地 HR AI 黑客松 Starter"
+  title: "HR HACKATHON · Wireframe",
+  description: "游戏骨骼线框版：无外部 UI 素材，便于打磨流程后再换皮"
 };
 
 export default function RootLayout({

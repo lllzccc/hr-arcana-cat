@@ -1,5 +1,5 @@
 {
-  "name": "HR HACKATHON GAME-LIKE",
-  "port": 3220,
-  "mode": "local-demo"
+  "name": "HR HACKATHON WIREFRAME",
+  "port": 3230,
+  "mode": "wireframe-skeleton"
 }

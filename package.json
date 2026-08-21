@@ -1,11 +1,11 @@
 {
-  "name": "hr-hackathon-game-like-starter",
+  "name": "hr-hackathon-game-like-wireframe",
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev --port 3220",
+    "dev": "next dev --port 3230",
     "build": "next build",
-    "start": "next start --port 3220",
+    "start": "next start --port 3230",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",

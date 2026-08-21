@@ -22,3 +22,4 @@ config/local-ai-secrets.json
 *.tsbuildinfo
 .DS_Store
 Thumbs.db
+tmp-*.png

@@ -2,7 +2,7 @@
 setlocal
 
 set "ROOT=%~dp0"
-set "PORT=3220"
+set "PORT=3230"
 if exist "%ROOT%.env" (
   for /f "usebackq tokens=1,* delims==" %%A in ("%ROOT%.env") do (
     if /I "%%A"=="PORT" set "PORT=%%B"
@@ -38,6 +38,6 @@ powershell -NoProfile -ExecutionPolicy Bypass -Command "$root = '%ROOT%'; $node 
 
 start "" powershell -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -Command "$url = 'http://localhost:%PORT%'; for ($i = 0; $i -lt 40; $i++) { try { Invoke-WebRequest -UseBasicParsing ($url + '/api/health') -TimeoutSec 1 | Out-Null; Start-Process $url; exit 0 } catch { Start-Sleep -Milliseconds 500 } }; Start-Process $url"
 
-echo HR HACKATHON is starting on http://localhost:%PORT%
+echo HR WIREFRAME is starting on http://localhost:%PORT%
 echo Logs: %LOG%
 endlocal

@@ -1,4 +1,4 @@
-import { BattleWorkspace } from "@/components/game/battle-workspace";
+import { WireframeBattleWorkspace } from "@/components/game/wireframe-battle-workspace";
 import type { CurrentUser } from "@/lib/auth-types";
 import { ensureGameSkillSeeds, listGameSkills } from "@/lib/server/game-skills";
 
@@ -13,5 +13,5 @@ const demoPlayer: CurrentUser = {
 export default function Home() {
   ensureGameSkillSeeds();
   const skills = listGameSkills();
-  return <BattleWorkspace user={demoPlayer} initialSkills={skills} />;
+  return <WireframeBattleWorkspace user={demoPlayer} initialSkills={skills} />;
 }
