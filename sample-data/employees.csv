@@ -1,0 +1,5 @@
+employee_id,name,department,role,level,performance,potential,tenure_months,skills,manager_note
+E001,Avery Chen,HR,People Analytics Lead,L5,Exceeds,High,38,"analytics; storytelling; stakeholder management","Strong successor candidate for analytics leadership."
+E002,Jordan Lee,Commercial,HRBP,L4,Meets,Medium,24,"employee relations; workforce planning; coaching","Workload has increased after reorganization."
+E003,Sofia Martin,Operations,Learning Partner,L4,Exceeds,Medium,31,"facilitation; curriculum design; change management","Good cross-functional feedback, needs clearer promotion path."
+E004,Noah Kim,Technology,Recruiter,L3,Meets,High,16,"sourcing; interviewing; talent mapping","Strong sourcing results, newer to executive hiring."

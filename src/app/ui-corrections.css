@@ -1,0 +1,92 @@
+/* Final corrective overrides for the supplied battle UI artwork. */
+.battle-stage .card-dock:has(.battle-card:hover),
+.battle-stage .card-dock:has(.battle-card:focus-visible),
+.battle-stage .card-dock:has(.battle-card.selected) {
+  z-index: 36;
+}
+
+.battle-command-input:focus,
+.battle-command-input:focus-visible {
+  outline: none;
+}
+
+.adviser-dialogue-content {
+  right: 6%;
+  left: 6%;
+  overflow: hidden;
+}
+
+.adviser-dialogue-content .dialogue-actions {
+  gap: 1.25%;
+  min-width: 0;
+}
+
+.adviser-dialogue-content .dialogue-actions button {
+  box-sizing: border-box;
+  min-width: 0;
+  padding-inline: clamp(4px, .7vw, 10px);
+}
+
+/*
+  Settlement artwork already includes its own dimmed battlefield.
+  Keep native 1560×1008 ratio so the center panel is not squashed;
+  letterbox with solid fill instead of a second mask layer.
+*/
+.reward-settlement-overlay {
+  isolation: isolate;
+  background: #050403;
+}
+
+.reward-settlement-overlay::before {
+  content: none;
+  display: none;
+}
+
+.reward-settlement-scene {
+  z-index: 1;
+  width: min(100vw, calc(100dvh * 1560 / 1008));
+  height: auto;
+  max-width: 100vw;
+  max-height: 100dvh;
+  aspect-ratio: 1560 / 1008;
+}
+
+.reward-settlement-screen {
+  object-fit: contain;
+}
+
+.backpack-skill-import-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin: 12px 0 4px;
+  padding: 12px 14px;
+  border: 1px solid #70552e;
+  background: linear-gradient(90deg, #24190e, #191109);
+}
+.backpack-skill-import-row p { margin: 0 0 5px; color: #ead7ad; }
+.backpack-skill-import-row small { color: #a99671; }
+.backpack-skill-import-row button {
+  flex: none; display: inline-flex; align-items: center; gap: 7px;
+  min-height: 38px; border: 1px solid #b1843c; background: #493016;
+  color: #ffe0a1; padding: 0 14px; cursor: pointer;
+}
+.backpack-skill-import-row button:disabled { opacity: .55; cursor: not-allowed; }
+.backpack-skill-import-notice {
+  margin: 8px 0; border-left: 3px solid #63cdb4; background: #173027;
+  color: #bce9d9; padding: 9px 12px; font-size: 12px;
+}
+.backpack-card-output { color: #8fcbb7; font-size: 10px; }
+.skill-editor-import-source {
+  display: grid; gap: 4px; border-left: 3px solid #63cdb4;
+  background: #162820; padding: 11px 13px;
+}
+.skill-editor-import-source strong { color: #bce9d9; }
+.skill-editor-import-source span, .skill-editor-import-source small { color: #9ebcae; overflow-wrap: anywhere; }
+.skill-editor-output-contract { border: 1px solid #806233; background: #21170e; padding: 12px; }
+.skill-editor-output-contract > small { color: #ac9974; line-height: 1.5; }
+@media (max-width: 720px) {
+  .backpack-skill-import-row { align-items: stretch; flex-direction: column; }
+  .backpack-skill-import-row button { justify-content: center; }
+}
